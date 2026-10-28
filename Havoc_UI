@@ -3138,7 +3138,10 @@ local Library do
             Divider(458)
             local ReqTitle = Text(Win, "", 13, C.white, { Font = Enum.Font.GothamBold, Position = UDim2New(0, 16, 0, 238), Size = UDim2New(1, -160, 0, 20),
                 TextTruncate = Enum.TextTruncate.AtEnd })
-            local Req = New("Frame", { Size = UDim2New(1, -32, 0, 196), Position = UDim2New(0, 16, 0, 260), BackgroundTransparency = 1, ClipsDescendants = true }, Win)
+            -- scrolls (2026-10-28: Anime Zero's Aizen needs 9 requirement rows, rows past 6 were cut off)
+            local Req = New("ScrollingFrame", { Size = UDim2New(1, -32, 0, 196), Position = UDim2New(0, 16, 0, 260), BackgroundTransparency = 1,
+                BorderSizePixel = 0, ScrollBarThickness = 4, CanvasSize = UDim2New(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+                ScrollingDirection = Enum.ScrollingDirection.Y }, Win)
             New("UIListLayout", { Padding = UDimNew(0, 4) }, Req)
             local Footer = Text(Win, "", 11, C.muted, { Position = UDim2New(0, 16, 0, 462), Size = UDim2New(1, -32, 0, 16), TextTruncate = Enum.TextTruncate.AtEnd })
             local Start = Corner(New("TextButton", { Size = UDim2New(0.5, -20, 0, 34), Position = UDim2New(0, 16, 0, 484), BackgroundColor3 = C.blue,
