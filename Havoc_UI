@@ -3429,7 +3429,7 @@ local Library do
                     if _mobileScale < 0.3 then _mobileScale = 0.3 end
                 end
                 Window.DefaultScale = _mobileScale
-                local _saved = tonumber(UITheme[IsMobile and "ScaleMobile" or "ScalePC"])
+                local _saved = nil -- UI Scale slider removed 2026-12-10: saved picks no longer applied (no way to reset them) --(UITheme[IsMobile and "ScaleMobile" or "ScalePC"])
                 if _saved then _mobileScale = math.clamp(_saved, 0.3, 1.5) end
                 Window.BaseScale = _mobileScale
                 Items["UIScale"] = Instances:Create("UIScale", {
@@ -4375,23 +4375,6 @@ local Library do
                     end
                 })
 
-                -- the player sizes the window; PC and phone keep their own value
-                Settings:Slider({
-                    Name = "UI Scale" .. (IsMobile and " (Mobile)" or " (PC)"),
-                    Default = math.floor((Window.BaseScale or 1) * 100 + 0.5) / 100,
-                    Decimals = 0.01,
-                    Max = 1.5,
-                    Min = 0.3,
-                    Suffix = "x",
-                    Flag = "HV_UIScale",
-                    Callback = function(Value)
-                        Value = tonumber(Value) or 1
-                        if math.abs(Value - (Window.BaseScale or 1)) < 0.001 then return end
-                        Window:SetScale(Value)
-                        UITheme[IsMobile and "ScaleMobile" or "ScalePC"] = Value
-                        SaveUITheme()
-                    end
-                })
 
                 Window.Items = Items
                 Library._Window = Window
