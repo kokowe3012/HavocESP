@@ -7513,7 +7513,19 @@ local Library do
                     TextSize = 14,
                     BackgroundColor3 = FromRGB(255, 255, 255)
                 })  OptionText:AddToTheme({TextColor3 = "Text"})
-                
+
+                -- SetOpen lifts every option to ZIndex 3 (Global behaviour); an option
+                -- added while the list is open (Refresh on a timer) stayed at 1 and drew
+                -- behind the open panel -> list looked empty. Match SetOpen's value.
+                if Dropdown.IsOpen then
+                    pcall(function()
+                        local Z = (Dropdown.Section and Dropdown.Section.IsSettings and 8) or 3
+                        for _, V in { OptionButton.Instance, OptionAccent.Instance, OptionText.Instance } do
+                            V.ZIndex = Z
+                        end
+                    end)
+                end
+
                 local OptionData = {
                     Button = OptionButton,
                     Name = Option,
@@ -8956,7 +8968,19 @@ local Library do
                     TextSize = 14,
                     BackgroundColor3 = FromRGB(255, 255, 255)
                 })  OptionText:AddToTheme({TextColor3 = "Text"})
-                
+
+                -- SetOpen lifts every option to ZIndex 3 (Global behaviour); an option
+                -- added while the list is open (Refresh on a timer) stayed at 1 and drew
+                -- behind the open panel -> list looked empty. Match SetOpen's value.
+                if Dropdown.IsOpen then
+                    pcall(function()
+                        local Z = (Dropdown.Section and Dropdown.Section.IsSettings and 8) or 3
+                        for _, V in { OptionButton.Instance, OptionAccent.Instance, OptionText.Instance } do
+                            V.ZIndex = Z
+                        end
+                    end)
+                end
+
                 local OptionData = {
                     Button = OptionButton,
                     Name = Option,
